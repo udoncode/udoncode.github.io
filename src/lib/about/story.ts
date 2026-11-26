@@ -224,10 +224,9 @@ export function initStory(el: HTMLElement, opts: StoryOptions = {}): () => void 
 	const bump = (u, c, w) => { const d = (u - c) / w; return Math.exp(-d * d); };
 	const drawThread = (o, s, t) => {
 	  const W = o.cols, Hh = o.rows, Y0 = Hh * (o.por ? 0.28 : 0.4), AM = Hh * (o.por ? 0.11 : 0.14), RL = Hh * (o.por ? 0.047 : 0.052), n = Math.ceil(W * 8);
-	  const u1 = 0.07 + 0.93 * sm(0.02, 0.5, s), q = sm(0.58, 1, s), f = -0.3 + q * 1.55, uh = q > 0 ? Math.min(u1, Math.max(0, f)) : u1;
+	  const u1 = 0.07 + 0.93 * sm(0.02, 0.5, s), q = sm(0.58, 1, s), f = -0.3 + q * 1.55;
 	  const ex = o.ex || 0;
 	  if (ex > 0) { const sh = sm(0, 1, ex), half = (W / 2) * (1 - sh) + ((o.tw || W * 0.5) / 2) * sh, cxx = W / 2; for (let x = Math.floor(cxx - half); x <= cxx + half; x++) { o.put(x, Y0, 0.95, 1); o.put(x, Y0 + 1, 0.95, 1); } return; }
-	  let hx = 0, hy = Y0;
 	  for (let i = 0; i <= n; i++) {
 	    const u = i / n; if (u > u1) break;
 	    const m = sm(f - 0.3, f, u);
@@ -235,9 +234,7 @@ export function initStory(el: HTMLElement, opts: StoryOptions = {}): () => void 
 	    const env = Math.min(1, bump(u, 0.3, 0.045) + bump(u, 0.62, 0.05) + bump(u, 0.86, 0.04)), ph = u * 6.283 * 15 + t * 0.15;
 	    const x = -2 + (W + 4) * u + m * RL * env * Math.sin(ph), y = Y0 + m * (AM * w - RL * env * Math.cos(ph));
 	    o.put(x, y, 0.95, 1); o.put(x, y + 1, 0.95, 1);
-	    if (u <= uh + 0.0005) { hx = x; hy = y; }
 	  }
-	  if (s < 0.985 || Math.floor(t * 3) % 2 === 0) rect(o, hx - 1, hy - 1, hx + 2.5, hy + 3, 1, 1);
 	};
 	// ---------- scene 6: toggle folds into a worm, crumbles into a soil mound, a sprout opens
 	const GL = { O: ['0110', '1001', '1001', '1001', '0110'], N: ['1001', '1101', '1011', '1001', '1001'] };
