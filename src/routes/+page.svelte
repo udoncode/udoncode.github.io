@@ -127,7 +127,7 @@
 	<div class="dp">
 		<p class="font-px" style:font-size="14px">Hey there!</p>
 		<p class="note">
-			방문해줘서 고마워요. 일상의 바쁨은 잠시 내려놓고, 어린 시절의 추억을 즐기다 가세요 :)
+			방문해줘서 고마워요. 여긴 배운 것들을 차곡차곡 남겨두는 개인 공간이에요. 천천히 구경하다 가세요 :)
 		</p>
 		<p class="bye font-px">
 			Take care, bye
