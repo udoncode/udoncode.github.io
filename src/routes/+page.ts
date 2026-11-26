@@ -1,3 +1,3 @@
 import type { PageLoad } from './$types';
 
-export const load: PageLoad = () => ({ msg: '[MSG 1]' });
+export const load: PageLoad = () => ({ msg: 1 });

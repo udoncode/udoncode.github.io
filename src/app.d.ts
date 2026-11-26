@@ -5,8 +5,8 @@ declare global {
 		// interface Error {}
 		// interface Locals {}
 		interface PageData {
-			/** 헤더 오른쪽에 띄울 메시지 라벨 (예: '[MSG 1]'). 홈 페이지만 설정한다. */
-			msg?: string;
+			/** 헤더 오른쪽 편지 아이콘 배지에 띄울 안 읽은 메시지 수. 홈 페이지만 설정한다. */
+			msg?: number;
 			/** true면 탭 헤더가 스크롤해도 위에 붙어 있다 (About 목업의 .hdr). 프리렌더 HTML에도 반영되도록 page data로 넘긴다 */
 			headerSticky?: boolean;
 		}

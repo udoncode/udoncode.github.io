@@ -23,7 +23,15 @@
 	<span class="ind">
 		{#if page.data.msg}
 			<!-- 홈 페이지의 숨은 체크박스(#msg-toggle)를 켜서 메시지 대화상자를 연다 -->
-			<label class="msg" for="msg-toggle">{page.data.msg}</label>
+			<label class="msg" for="msg-toggle" aria-label="읽지 않은 메시지 {page.data.msg}개">
+				<svg class="env" viewBox="0 0 14 10" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+					<path
+						fill-rule="evenodd"
+						d="M0 0H14V10H0ZM1 1V9H13V1H12V2H11V3H10V4H9V5H8V6H6V5H5V4H4V3H3V2H2V1Z"
+					/>
+				</svg>
+				<span class="badge" aria-hidden="true">{page.data.msg}</span>
+			</label>
 		{/if}
 		<svg class="sg" width="26" height="22" viewBox="0 0 13 11" fill="currentColor" role="img" aria-label="신호 최대">
 			<rect x="0" y="8" width="2" height="3" />
@@ -111,15 +119,92 @@
 		padding: 0 14px 12px;
 	}
 
+	/* 도트 편지 아이콘 + 빨간 안 읽음 배지. 크기는 font-size(em)를 따라간다 */
 	.msg {
+		position: relative;
+		display: block;
 		font-size: 26px;
+		width: 1.1em;
+		height: 0.8em;
+		/* 오른쪽 위로 튀어나온 배지 자리 */
+		margin: 0.3em 0.45em 0 0;
 		cursor: pointer;
-		animation: msg-blink 1.4s steps(1) infinite;
 	}
-	@keyframes msg-blink {
+	.env {
+		display: block;
+		width: 100%;
+		height: 100%;
+		/* 몇 초마다 한 번 도트 단위로 부르르 떨린다 */
+		animation: env-buzz 3.2s steps(1) infinite;
+	}
+	.badge {
+		position: absolute;
+		top: -0.9em;
+		right: -1.1em;
+		min-width: 1.6em;
+		height: 1.6em;
+		padding: 0 0.3em;
+		box-sizing: border-box;
+		display: grid;
+		place-items: center;
+		background: var(--color-alert);
+		color: var(--color-lcd-bright);
+		font-family: var(--font-px);
+		font-size: 0.4em;
+		line-height: 1;
+		/* 네 모서리를 한 칸씩 깎은 도트 원 */
+		--c: 0.2em;
+		clip-path: polygon(
+			var(--c) 0,
+			calc(100% - var(--c)) 0,
+			calc(100% - var(--c)) var(--c),
+			100% var(--c),
+			100% calc(100% - var(--c)),
+			calc(100% - var(--c)) calc(100% - var(--c)),
+			calc(100% - var(--c)) 100%,
+			var(--c) 100%,
+			var(--c) calc(100% - var(--c)),
+			0 calc(100% - var(--c)),
+			0 var(--c),
+			var(--c) var(--c)
+		);
+		animation:
+			badge-pop 0.45s steps(3) 0.3s both,
+			badge-blink 1.4s steps(1) 0.75s infinite;
+	}
+	@keyframes env-buzz {
+		0%,
+		12% {
+			transform: none;
+		}
+		3%,
+		9% {
+			transform: translateX(-2px) rotate(-5deg);
+		}
+		6% {
+			transform: translateX(2px) rotate(5deg);
+		}
+	}
+	@keyframes badge-pop {
+		0% {
+			transform: scale(0);
+		}
+		66% {
+			transform: scale(1.3);
+		}
+		100% {
+			transform: scale(1);
+		}
+	}
+	@keyframes badge-blink {
 		50% {
-			border-color: transparent;
-			opacity: 0.1;
+			opacity: 0.3;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.env,
+		.badge {
+			animation: none;
 		}
 	}
 
