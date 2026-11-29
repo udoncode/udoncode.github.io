@@ -38,6 +38,19 @@ function textOf(n: Node): string {
 	return ((n as El).children ?? []).map(textOf).join('');
 }
 
+// mdsvex는 인라인 코드 안의 < > { } & 를 Svelte가 읽지 못하게 HTML 문자 코드(&lt; &#123; …)로 바꿔 둔다.
+// 본문 HTML에서는 브라우저가 되돌려 보여 주지만, 목차 글자는 Svelte가 문자열로 찍으므로 여기서 원래 글자로 되돌린다.
+const NAMED: Record<string, string> = { lt: '<', gt: '>', amp: '&', quot: '"', apos: "'", nbsp: ' ' };
+function decodeEntities(s: string): string {
+	return s.replace(/&(#x[0-9a-f]+|#[0-9]+|[a-z]+);/gi, (m, e: string) => {
+		if (e[0] === '#') {
+			const cp = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+			return Number.isFinite(cp) ? String.fromCodePoint(cp) : m;
+		}
+		return NAMED[e.toLowerCase()] ?? m;
+	});
+}
+
 function slugify(s: string, used: Set<string>): string {
 	const base =
 		s
@@ -163,7 +176,7 @@ export function rehypePost() {
 			let wasImages = false;
 
 			if (isEl(node, 'h2') || isEl(node, 'h3')) {
-				const t = textOf(node).trim();
+				const t = decodeEntities(textOf(node)).trim();
 				const id = slugify(t, used);
 				node.properties.id = id;
 				toc.push({ id, text: t, level: node.tagName === 'h2' ? 2 : 3 });
