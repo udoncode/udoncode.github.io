@@ -295,6 +295,16 @@
 		background: var(--color-lcd-bright);
 	}
 
+	/* ── 넓은 화면: 머리와 본문 그리드를 한 폭으로 묶어 가운데에 둔다 ──
+	   1260px = 목차 칸(3fr) + 간격 72px + 본문 칸(8fr)이 본문 최대 폭 860px에 닿는 너비 */
+	.hd,
+	.pbody {
+		width: 100%;
+		max-width: 1260px;
+		margin-inline: auto;
+		box-sizing: border-box;
+	}
+
 	/* ── 머리 ── */
 	.hd {
 		padding: 28px 0 0;
