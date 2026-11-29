@@ -22,7 +22,7 @@
 
 	<span class="ind">
 		{#if page.data.msg}
-			<!-- 홈 페이지의 숨은 체크박스(#msg-toggle)를 켜서 메시지 대화상자를 연다 -->
+			<!-- 레이아웃의 MsgDialog 숨은 체크박스(#msg-toggle)를 켜서 메시지 대화상자를 연다 -->
 			<label class="msg" for="msg-toggle" aria-label="읽지 않은 메시지 {page.data.msg}개">
 				<svg class="env" viewBox="0 0 14 10" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
 					<path

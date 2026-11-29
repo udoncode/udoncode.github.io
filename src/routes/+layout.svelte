@@ -3,6 +3,7 @@
 	import favicon from '#lib/assets/favicon.svg';
 	import TabHeader from '#lib/components/TabHeader.svelte';
 	import StatusFooter from '#lib/components/StatusFooter.svelte';
+	import MsgDialog from '#lib/components/MsgDialog.svelte';
 	import { page } from '$app/state';
 	import { provideStatus } from '#lib/status.svelte.ts';
 	import { SITE_NAME } from '#lib/site.ts';
@@ -26,6 +27,8 @@
 		{@render children()}
 	</main>
 	<StatusFooter />
+	<!-- 메시지 대화상자: 헤더에 편지 아이콘이 보이는 페이지(page.data.msg)에만 -->
+	{#if page.data.msg}<MsgDialog />{/if}
 </div>
 
 <style>

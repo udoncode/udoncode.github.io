@@ -31,7 +31,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `#lib` import에는 확장자를 붙인다: `'#lib/site.ts'`, `'#lib/status.svelte.ts'`, `'#lib/components/TabHeader.svelte'`. 확장자가 없으면 `npm run check`가 모듈을 찾지 못한다.
 - 푸터 가운데 칸(게이지)은 페이지마다 다르다(Home `BLOOMING...`, Posts `PAGE`, About `SCROLL`). 각 페이지를 만들 때 그 페이지 스크립트 맨 위에서 `const { status, release } = claimStatus()`(`#lib/status.svelte.ts`)로 받아 `status.gauge`(`{ label, value: 0~1, text, transition? }`)를 채우고, 정리 함수(`onMount` 반환값 또는 `$effect(() => release)`)에서 `release()`를 부른다. `status.gauge = null`을 직접 넣지 않는다: 페이지를 옮길 때 새 페이지가 먼저 만들어지고 이전 페이지가 나중에 정리되므로, 직접 지우면 새 페이지 값이 사라진다. `release()`는 아직 자기가 주인일 때만 되돌린다. 값이 없으면 빈칸으로 보인다.
   - 상태는 루트 레이아웃이 `provideStatus()`로 렌더마다 새로 만들어 context로 내려준다. 모듈 전역 `$state`로 페이지 간 값을 공유하면 프리렌더 때 다른 페이지 HTML에 값이 새므로 쓰지 않는다.
-- 헤더 오른쪽 메시지 아이콘(도트 편지 + 빨간 숫자 배지)은 페이지의 `+page.ts`가 `load`에서 `{ msg: 1 }`(안 읽은 수)을 돌려줄 때만 보인다(현재 홈만). 아이콘은 홈 페이지의 숨은 체크박스 `#msg-toggle`을 켜서 메시지 대화상자를 연다.
+- 헤더 오른쪽 메시지 아이콘(도트 편지 + 빨간 숫자 배지)은 페이지의 `+page.ts`가 `load`에서 `{ msg: 1 }`(안 읽은 수)을 돌려줄 때만 보인다(현재 Home, Posts, About). 그런 페이지에는 루트 레이아웃이 `#lib/components/MsgDialog.svelte`(메시지 대화상자)도 넣는다. 아이콘과 홈의 WINDOW는 그 안의 숨은 체크박스 `#msg-toggle`을 켜서 대화상자를 열고, 페이지를 옮기면 닫힌다.
 - 페이지마다 `<title>`을 직접 쓰지 말고 `#lib/components/Seo.svelte`를 한 번 넣는다(title, description, image, type, publishedTime). 사이트 주소·이름·기본 설명·기본 공유 이미지는 `src/lib/site.ts`에서만 바꾼다.
 - 한 번에 한 가지씩 작업하고, 끝나면 npm run build로 빌드가 되는지 확인한다.
 

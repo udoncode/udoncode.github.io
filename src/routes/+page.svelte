@@ -68,8 +68,6 @@
 <!-- 홈: 제목은 사이트 이름만, 설명은 기본 설명 -->
 <Seo />
 
-<input class="hid" type="checkbox" id="msg-toggle" aria-label="메시지 열기" />
-
 <section class="hero" aria-label="인트로">
 	<!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role (목업 그대로: 그림 설명용 role="img") -->
 	<canvas
@@ -123,36 +121,7 @@
 	</div>
 </section>
 
-<div class="dlg">
-	<div class="dp">
-		<p class="font-px" style:font-size="14px">Hey there!</p>
-		<p class="note">
-			방문해줘서 고마워요. 여긴 배운 것들을 차곡차곡 남겨두는 개인 공간이에요. 천천히 구경하다 가세요 :)
-		</p>
-		<p class="bye font-px">
-			Take care, bye
-			<svg
-				width="20"
-				height="17"
-				viewBox="0 0 7 6"
-				fill="currentColor"
-				shape-rendering="crispEdges"
-				aria-hidden="true"
-				><path d="M1 0H3V1H4V0H6V1H7V3H6V4H5V5H4V6H3V5H2V4H1V3H0V1H1Z" /></svg
-			>
-		</p>
-		<label class="btn font-vt" for="msg-toggle">close</label>
-	</div>
-</div>
-
 <style>
-	.hid {
-		position: absolute;
-		opacity: 0;
-		width: 1px;
-		height: 1px;
-	}
-
 	/* ── 히어로 ── */
 	.hero {
 		position: relative;
@@ -286,59 +255,6 @@
 		color: var(--color-bg);
 	}
 
-	/* ── 메시지 대화상자 (헤더의 [MSG 1] / 본문의 WINDOW로 연다) ── */
-	.dlg {
-		display: none;
-		position: absolute;
-		inset: 0;
-		z-index: 8;
-		background: rgb(10 18 6 / 0.88);
-		align-items: center;
-		justify-content: center;
-		padding: 20px;
-	}
-	#msg-toggle:checked ~ .dlg {
-		display: flex;
-	}
-	.dp {
-		background: var(--color-bg);
-		border: 3px solid var(--color-lcd);
-		max-width: 520px;
-		padding: 26px;
-		display: flex;
-		flex-direction: column;
-		gap: 16px;
-		animation: pop 0.3s steps(3) both;
-	}
-	.dp p {
-		margin: 0;
-	}
-	.note {
-		font-weight: 400;
-		font-size: 17px;
-		line-height: 1.8;
-	}
-	.bye {
-		font-size: 12px;
-		display: flex;
-		gap: 10px;
-		align-items: center;
-	}
-	.btn {
-		align-self: flex-start;
-		display: inline-flex;
-		align-items: center;
-		min-height: var(--spacing-tap);
-		padding: 0 18px;
-		border: 3px solid var(--color-lcd);
-		font-size: 26px;
-		cursor: pointer;
-	}
-	.btn:hover {
-		background: var(--color-lcd);
-		color: var(--color-bg);
-	}
-
 	@keyframes ty {
 		to {
 			width: var(--n);
@@ -357,12 +273,6 @@
 		50% {
 			border-color: transparent;
 			opacity: 0.1;
-		}
-	}
-	@keyframes pop {
-		from {
-			transform: scale(0.6);
-			opacity: 0;
 		}
 	}
 
