@@ -278,6 +278,11 @@
 		scroll-behavior: smooth;
 	}
 
+	/* 글을 읽기 편하도록 이 페이지에서는 스캔라인을 빼고 비네팅만 남긴다 */
+	:global(.lcd:has(article.art)::after) {
+		background: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.6));
+	}
+
 	/* ── 상단 진행 바 (모바일에서만 보임) ── */
 	.tpb {
 		display: none;
