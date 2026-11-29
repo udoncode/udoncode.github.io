@@ -626,6 +626,37 @@
 		}
 	}
 
+	/* 05 장면: 스위치가 화면 가운데에 있어 32px 글은 스위치 옆에만 둘 수 있다.
+	   그래서 폭 1800px·높이 1000px 이상에서만 32px로 키우고, 그보다 작으면 16px로 두어 글이 스위치 아래에 오게 한다. */
+	@media(min-width:1600px) {
+		.pg :global {
+			.s5 .pp {
+				font-size: 16px;
+			}
+		}
+	}
+	/* 32px일 때는 글 상자가 스위치(.pill) 왼쪽 끝 96px 앞에서 끝나게 한다.
+	   스위치 왼쪽 끝 = 장면 가운데(50%) - 그림 폭(min(720px,64vw)) × 0.341 (SVG viewBox 340 중 스위치가 x 54부터) */
+	@media(min-width:1800px) and (min-height:1000px) {
+		.pg :global {
+			.s5 .pp {
+				font-size: 32px;
+			}
+			.s5 .txt {
+				width: min(48%,560px,calc(50% - min(720px,64vw) * .341 - var(--pd) - 96px));
+			}
+		}
+	}
+
+	/* 모바일: 01~06 장면의 글이 화면 바닥에 붙지 않게 아래 여백을 더 둔다 */
+	@media(max-width:900px) {
+		.pg :global {
+			.sl:not(.s0) .txt {
+				bottom: calc(var(--pd) + 28px);
+			}
+		}
+	}
+
 	@media(min-width:901px) {
 		.pg :global {
 			.sl {
