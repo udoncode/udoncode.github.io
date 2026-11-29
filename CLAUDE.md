@@ -16,9 +16,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 색상: #8dc300, #d6ff5c, #4f7000, #c9302a, #0a1206
   - 배경 `#0a1206`, 기본 초록 `#8dc300`, 강조 `#d6ff5c`, 어두운 초록 `#4f7000`, 포인트 빨강 `#c9302a`. 배경에는 도트 그리드 패턴이 깔린다.
   - 목업에는 중간 톤 초록 `#6f9a00`, `#4a6a00`도 일부 쓰인다.
-- 폰트: DungGeunMo(본문), NeoDunggeunmo Code(코드), Mulmaru, Mulmaru Mono, VT323, Press Start 2P, Orbitron(900), IBM Plex Mono(400). CDN은 쓰지 않는다.
+- 폰트: DungGeunMo(본문), NeoDunggeunmo Code(코드), Mulmaru, Mulmaru Mono, VT323, Press Start 2P, IBM Plex Mono(400). CDN은 쓰지 않는다.
   - DungGeunMo·neodgm_code·Mulmaru·MulmaruMono는 `static/fonts/`의 woff2를 `layout.css`의 `@font-face`로 연결한다. DungGeunMo는 일본어 등을 위해 전체 글자가 든 파일을 그대로 둔다.
-  - VT323·Press Start 2P·Orbitron·IBM Plex Mono는 `@fontsource/*` 패키지에서 쓰는 굵기 파일만 `@import`한다.
+  - VT323·Press Start 2P·IBM Plex Mono는 `@fontsource/*` 패키지에서 쓰는 굵기 파일만 `@import`한다.
   - 한글이 들어갈 수 있는 글자(카테고리·태그 이름, 안내 문구, 본문 등)는 영문까지 DungGeunMo(`font-body`)로 쓴다. VT323·Press Start 2P 같은 영문 폰트는 영문·숫자만 쓰는 라벨에만 쓴다. 예외: 글 상세의 글 제목과 본문 h1~h4, About 장면 제목은 Mulmaru(`font-mulmaru`, 굵기 400). 코드 블록·인라인 코드는 `--font-code`(NeoDunggeunmo Code), 물마루 제목(h1~h4) 안의 인라인 코드는 Mulmaru Mono.
   - 둥근모는 16px 배수에서 또렷하다. 한글 글자 크기는 16px, 크게 보일 곳은 32px로 맞춘다. 예외: 태그 칩 안의 한글 이름은 20px.
   - 둥근모는 굵기 파일이 없다. `body`에서 `font-synthesis-weight: none`으로 가짜 굵게를 끄고, 글 본문의 굵은 글씨는 강조색(`lcd-bright`)으로 구분한다.
@@ -84,7 +84,7 @@ No test runner, linter, or formatter is configured. `.npmrc` sets `engine-strict
 - **Styling:**
   - `src/routes/layout.css` is the global stylesheet (imported by the root `+layout.svelte`). Its `@theme` defines the design tokens. Tailwind 4 has no `tailwind.config.js`.
     - Colors: `bg`, `lcd`, `lcd-bright`, `lcd-mid`, `lcd-dim`, `lcd-line`, `alert`.
-    - Fonts: `font-body`, `font-vt`, `font-px`, `font-mulmaru`, `font-code`, `font-digit`.
+    - Fonts: `font-body`, `font-vt`, `font-px`, `font-mulmaru`, `font-code`.
     - Spacing: `gutter`, `tab`, `tap`.
     - Animations: `animate-blink`, `animate-flicker`.
   - Use these as utilities (`text-lcd`, `px-gutter`, `font-vt`) or as CSS variables (`var(--color-lcd)`).

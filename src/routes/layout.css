@@ -4,7 +4,6 @@
 /* ── 폰트: @fontsource (실제로 쓰는 굵기만) ── */
 @import '@fontsource/press-start-2p/400.css';
 @import '@fontsource/vt323/400.css';
-@import '@fontsource/orbitron/900.css';
 @import '@fontsource/ibm-plex-mono/400.css';
 
 /* ── 폰트: static/fonts (직접 포함) ── */
@@ -59,7 +58,6 @@
 	--font-px: 'Press Start 2P', 'Mulmaru', 'DungGeunMo', monospace;
 	--font-mulmaru: 'Mulmaru', 'DungGeunMo', sans-serif;
 	--font-code: 'NeoDunggeunmoCode', 'DungGeunMo', monospace;
-	--font-digit: 'Orbitron', monospace;
 	/* 간격 */
 	--spacing-gutter: clamp(20px, 3.5vw, 56px); /* 페이지 좌우 여백: px-gutter */
 	--spacing-tab: 48px; /* 탭 높이 */
