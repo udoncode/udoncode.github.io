@@ -319,6 +319,8 @@
 	.nm {
 		flex: 1;
 		min-width: 0;
+		/* 둥근모 16px의 2배 (원래 카테고리 30px, 하위 26px) */
+		font-size: 32px;
 	}
 	.ct {
 		font-size: 22px;
@@ -365,7 +367,7 @@
 		text-align: left;
 		cursor: pointer;
 		font-family: var(--font-body);
-		font-size: 20px;
+		font-size: 32px; /* 둥근모 16px의 2배 */
 		line-height: 1.3;
 		transition: background 0.1s steps(2);
 	}
@@ -446,7 +448,7 @@
 		margin: 0;
 		padding: 18px 14px;
 		border-bottom: 1px dashed var(--color-lcd-line);
-		font-size: 26px;
+		font-size: 16px;
 		color: var(--color-lcd-mid);
 	}
 
@@ -517,6 +519,10 @@
 	.tg.on {
 		background: var(--color-lcd);
 		color: var(--color-bg);
+	}
+	/* 영문 폰트 칩 안의 한글 태그 이름: 16px은 칩 안에서 너무 작아 예외로 20px */
+	.tg .font-body {
+		font-size: 20px;
 	}
 	.tg .hs {
 		opacity: 0.6;
@@ -620,6 +626,10 @@
 			font-size: 22px;
 			border-style: dashed;
 		}
+		/* 칩 안의 카테고리 이름은 16px */
+		.catlist .nm {
+			font-size: 16px;
+		}
 		.sub.on {
 			background: rgb(141 195 0 / 0.3);
 			border-color: var(--color-lcd-bright);
@@ -637,7 +647,7 @@
 		}
 		.row {
 			flex: none;
-			font-size: 18px;
+			font-size: 16px;
 			min-height: 58px;
 		}
 		.pgb.ar {

@@ -3,8 +3,8 @@
    마크업은 src/lib/markdown/rehype-post.ts, highlight.ts가 만든다. */
 
 .md {
-	font-size: 18px;
-	line-height: 1.95;
+	font-size: 16px;
+	line-height: 2;
 	word-break: keep-all;
 	overflow-wrap: anywhere;
 }
@@ -73,10 +73,10 @@
 	font-size: 22px;
 }
 .md h5 {
-	font-size: 19px;
+	font-size: 16px;
 }
 .md h6 {
-	font-size: 17px;
+	font-size: 16px;
 }
 /* 본문의 ## 은 섹션 제목(목업 .sec), ### 은 소제목(목업 .sub3) */
 .md > h2 {
@@ -108,13 +108,12 @@
 .md li > :is(ul, ol) {
 	margin: 0;
 }
-/* 기호의 세로 위치: 첫 줄 한글 글자 가운데 = li 위 여백 2px + 0.933em
-   (Galmuri11: 위 1em·아래 0.167em, 한글 높이 0.917em, 줄 높이 1.95 기준) */
+/* 기호의 세로 위치: 첫 줄 가운데 = li 위 여백 2px + 줄 높이(2em)의 절반 - 기호 높이의 절반 */
 .md ul > li::before {
 	content: '';
 	position: absolute;
 	left: 10px;
-	top: calc(0.933em - 3px);
+	top: calc(2px + 1em - 5px);
 	width: 10px;
 	height: 10px;
 	background: var(--color-lcd);
@@ -130,7 +129,7 @@
 	position: absolute;
 	left: 0;
 	/* 번호는 본문과 같은 폰트·크기·줄 높이로 그리고 li 위 여백(2px)만큼 내려 첫 줄과 기준선을 맞춘다.
-	   Galmuri11은 숫자 폭이 모두 같아(0.667em) 01~99는 늘 같은 자리를 차지한다. */
+	   tabular-nums로 01~99가 늘 같은 자리를 차지한다. */
 	top: 2px;
 	font: inherit;
 	font-variant-numeric: tabular-nums;
@@ -144,7 +143,7 @@
 	content: '';
 	position: absolute;
 	left: 8px;
-	top: calc(0.933em - 7px);
+	top: calc(2px + 1em - 9px);
 	width: 18px;
 	height: 18px;
 	border: 3px solid var(--color-lcd);
@@ -180,7 +179,7 @@
 	color: var(--color-bg);
 	font-family: var(--font-body);
 	font-weight: 700;
-	font-size: 17px;
+	font-size: 16px;
 	text-align: left;
 	padding: 8px 16px;
 	white-space: nowrap;
@@ -203,7 +202,7 @@
 	display: none;
 	margin: -10px 0 20px;
 	font-family: var(--font-body);
-	font-size: 15px;
+	font-size: 16px;
 	color: var(--color-lcd-mid);
 }
 
@@ -221,8 +220,8 @@
 .md .qt blockquote p {
 	margin: 0;
 	font-family: var(--font-body);
-	font-size: 22px;
-	line-height: 1.7;
+	font-size: 16px;
+	line-height: 2;
 	color: var(--color-lcd-bright);
 }
 .md .qt blockquote p + p {
@@ -232,7 +231,7 @@
 	margin-top: 12px;
 	text-align: right;
 	font-family: var(--font-body);
-	font-size: 17px;
+	font-size: 16px;
 	color: var(--color-lcd-mid);
 }
 .md .qt figcaption::before {
@@ -290,9 +289,9 @@
 	margin: 0;
 	padding: 14px 0;
 	overflow-x: auto;
-	font-family: 'IBM Plex Mono', ui-monospace, monospace;
-	font-size: 15px;
-	line-height: 1.75;
+	font-family: var(--font-code);
+	font-size: 16px;
+	line-height: 1.5;
 	white-space: pre;
 	word-break: normal;
 	overflow-wrap: normal;
@@ -319,7 +318,6 @@
 }
 .md .pre .k {
 	color: var(--color-lcd-bright);
-	font-weight: 500;
 }
 .md .pre .s {
 	color: var(--color-lcd);
@@ -391,7 +389,7 @@
 .md .cap {
 	margin-top: 8px;
 	font-family: var(--font-body);
-	font-size: 15px;
+	font-size: 16px;
 	line-height: 1.5;
 	color: var(--color-lcd-mid);
 }
@@ -448,7 +446,7 @@
 .md .credit {
 	margin: 10px 0 20px;
 	font-family: var(--font-body);
-	font-size: 15px;
+	font-size: 16px;
 	color: var(--color-lcd-mid);
 }
 .md .credit a {
@@ -523,13 +521,19 @@
 	padding: 1px 7px;
 	border: 2px solid var(--color-lcd-line);
 	background: rgb(141 195 0 / 0.1);
-	font-family: 'IBM Plex Mono', ui-monospace, monospace;
-	font-size: 0.82em;
-	line-height: 1.2;
+	font-family: var(--font-code);
+	font-size: 16px;
+	line-height: 1.5;
 	color: var(--color-lcd-bright);
-	/* IBM Plex Mono는 아래 여유(0.275em)가 커서 테두리 상자가 한글보다 처져 보인다.
-	   상자를 살짝 올려 상자 가운데를 한글 글자 가운데에 맞춘다 */
-	vertical-align: 0.12em;
+}
+/* 제목 안의 인라인 코드는 제목 크기를 따른다 */
+.md :is(h1, h2, h3, h4, h5, h6) code {
+	font-size: 1em;
+	line-height: inherit;
+}
+/* 물마루 제목(h1~h4) 안에서는 물마루 고정폭 */
+.md :is(h1, h2, h3, h4) code {
+	font-family: 'Mulmaru Mono', var(--font-code);
 }
 .md kbd {
 	display: inline-block;
@@ -542,6 +546,19 @@
 	line-height: 1.2;
 	text-align: center;
 	color: var(--color-lcd);
+}
+/* 굵은 글씨: 둥근모는 굵기가 하나뿐이라 굵게 대신 강조색으로 구분한다 */
+.md :is(strong, b) {
+	color: var(--color-lcd-bright);
+}
+/* 이미 강조색인 인용문 안에서는 밑줄로 */
+.md .qt :is(strong, b) {
+	text-decoration: underline 2px;
+	text-underline-offset: 4px;
+}
+/* 반전된 표 머리 안에서는 머리 색을 따른다 */
+.md th :is(strong, b) {
+	color: inherit;
 }
 .md mark {
 	background: var(--color-lcd);
@@ -563,8 +580,8 @@
 	margin: 0;
 	padding: 14px 0 0;
 	border-top: 1px dashed var(--color-lcd-line);
-	font-size: 15px;
-	line-height: 1.7;
+	font-size: 16px;
+	line-height: 2;
 }
 .md .fnl li {
 	padding-left: 34px;
@@ -582,9 +599,6 @@
 }
 
 @media (max-width: 900px) {
-	.md {
-		font-size: 17px;
-	}
 	.md h1 {
 		font-size: 32px;
 	}

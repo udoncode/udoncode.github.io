@@ -152,7 +152,7 @@
 		}
 		.pp {
 			margin: 0;
-			font-size: clamp(14px,1.2vw,18px);
+			font-size: 16px; /* 둥근모 기준 크기 */
 			line-height: 1.85;
 			max-width: 34em;
 			word-break: keep-all;
@@ -585,7 +585,7 @@
 				font-size: clamp(24px,6.4vw,34px);
 			}
 			.pp {
-				font-size: 14px;
+				font-size: 16px;
 				line-height: 1.7;
 			}
 			.ew {
@@ -630,6 +630,16 @@
 		.pg :global {
 			.sl {
 				transform: translateX(calc(var(--o) * -7%));
+			}
+		}
+	}
+
+	/* 넓은 화면에서는 본문을 둥근모 16px의 2배로.
+	   장면 제목(.h, 2.7vw)이 43px 이상이 되는 폭부터라서 본문이 제목보다 커지지 않는다 */
+	@media(min-width:1600px) {
+		.pg :global {
+			.pp {
+				font-size: 32px;
 			}
 		}
 	}

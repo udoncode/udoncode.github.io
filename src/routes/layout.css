@@ -6,26 +6,36 @@
 @import '@fontsource/vt323/400.css';
 @import '@fontsource/orbitron/900.css';
 @import '@fontsource/ibm-plex-mono/400.css';
-@import '@fontsource/ibm-plex-mono/500.css';
 
 /* ── 폰트: static/fonts (직접 포함) ── */
+/* 둥근모(본문): 16px 배수 크기에서 픽셀이 또렷하므로 한글 글자 크기는 16px(큰 값은 32px)로 맞춘다.
+   굵기 파일은 두지 않는다 (body에서 가짜 굵게를 끄고, 굵은 글씨는 색 등으로 구분) */
 @font-face {
-	font-family: 'Galmuri11';
-	src: url('/fonts/Galmuri11.woff2') format('woff2');
+	font-family: 'DungGeunMo';
+	src: url('/fonts/DungGeunMo.woff2') format('woff2');
 	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
 }
+/* 네오둥근모 코드: 코드 블록·인라인 코드 */
 @font-face {
-	font-family: 'Galmuri11';
-	src: url('/fonts/Galmuri11-Bold.woff2') format('woff2');
-	font-weight: 700;
+	font-family: 'NeoDunggeunmoCode';
+	src: url('/fonts/neodgm_code.woff2') format('woff2');
+	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
 	font-family: 'Mulmaru';
 	src: url('/fonts/Mulmaru.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+/* 물마루 고정폭: 물마루 제목(h1~h4) 안의 인라인 코드용. 세로 기준은 물마루와 같다 */
+@font-face {
+	font-family: 'Mulmaru Mono';
+	src: url('/fonts/MulmaruMono.woff2') format('woff2');
 	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
@@ -44,10 +54,11 @@
 	--color-alert: #c9302a; /* 포인트 빨강 */
 
 	/* 폰트 */
-	--font-body: 'Galmuri11', sans-serif;
-	--font-vt: 'VT323', 'IBM Plex Mono', 'Galmuri11', monospace;
-	--font-px: 'Press Start 2P', 'Mulmaru', 'Galmuri11', monospace;
-	--font-mulmaru: 'Mulmaru', 'Galmuri11', sans-serif;
+	--font-body: 'DungGeunMo', sans-serif;
+	--font-vt: 'VT323', 'IBM Plex Mono', 'DungGeunMo', monospace;
+	--font-px: 'Press Start 2P', 'Mulmaru', 'DungGeunMo', monospace;
+	--font-mulmaru: 'Mulmaru', 'DungGeunMo', sans-serif;
+	--font-code: 'NeoDunggeunmoCode', 'DungGeunMo', monospace;
 	--font-digit: 'Orbitron', monospace;
 	/* 간격 */
 	--spacing-gutter: clamp(20px, 3.5vw, 56px); /* 페이지 좌우 여백: px-gutter */
@@ -80,6 +91,8 @@
 	body {
 		color: var(--color-lcd);
 		font-family: var(--font-body);
+		/* 둥근모는 굵기가 하나뿐: 브라우저가 가짜로 굵게 그리지 않게 한다 */
+		font-synthesis-weight: none;
 	}
 	a {
 		color: inherit;
@@ -113,6 +126,7 @@
 			radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.6));
 		animation: var(--animate-flicker);
 	}
+
 }
 
 @media (prefers-reduced-motion: reduce) {

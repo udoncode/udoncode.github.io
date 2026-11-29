@@ -300,6 +300,15 @@
 		background: var(--color-lcd-bright);
 	}
 
+	/* 영문 폰트 줄 안에 섞인 한글 글자 (브레드크럼) */
+	.crumb .font-body {
+		font-size: 16px;
+	}
+	/* 태그 칩 안의 한글 이름: 16px은 너무 작아 예외로 20px (글 목록과 같게) */
+	.tg .font-body {
+		font-size: 20px;
+	}
+
 	/* ── 넓은 화면: 머리와 본문 그리드를 한 폭으로 묶어 가운데에 둔다 ──
 	   1260px = 목차 칸(3fr) + 간격 72px + 본문 칸(8fr)이 본문 최대 폭 860px에 닿는 너비 */
 	.hd,
@@ -347,7 +356,7 @@
 		display: block;
 		margin-top: 6px;
 		font-family: var(--font-body);
-		font-size: clamp(15px, 1.3vw, 19px);
+		font-size: 16px;
 		letter-spacing: 1px;
 		color: var(--color-lcd-mid);
 	}
@@ -415,9 +424,10 @@
 		font-size: 30px;
 		line-height: 1.2;
 	}
-	/* 값(DATE, READ, CATEGORY)은 Galmuri11 */
+	/* 값(DATE, READ, CATEGORY)은 둥근모 (16px의 2배) */
 	.mv.tx {
 		font-family: var(--font-body);
+		font-size: 32px;
 	}
 	.chips {
 		display: flex;
@@ -512,6 +522,9 @@
 		font-size: 18px;
 		opacity: 0.65;
 		width: 2ch;
+	}
+	.ti2 .font-body {
+		font-size: 16px;
 	}
 	.ti2.on .tn {
 		opacity: 1;
@@ -622,7 +635,7 @@
 		color: var(--color-lcd-mid);
 	}
 	.pn .ptt {
-		font-size: 17px;
+		font-size: 16px;
 		line-height: 1.5;
 		word-break: keep-all;
 		overflow: hidden;
@@ -725,7 +738,7 @@
 		flex: 1;
 		min-width: 0;
 		margin: 0;
-		font-size: 17px;
+		font-size: 16px;
 		line-height: 1.5;
 		color: var(--color-lcd-mid);
 	}
