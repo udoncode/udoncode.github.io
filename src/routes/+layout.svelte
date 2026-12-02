@@ -1,6 +1,5 @@
 <script lang="ts">
 	import './layout.css';
-	import favicon from '#lib/assets/favicon.svg';
 	import TabHeader from '#lib/components/TabHeader.svelte';
 	import StatusFooter from '#lib/components/StatusFooter.svelte';
 	import MsgDialog from '#lib/components/MsgDialog.svelte';
@@ -15,7 +14,11 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
+	<!-- 파비콘: static/favicon.ico(16·32·48px). 앱 아이콘·manifest: static/icons/ -->
+	<link rel="icon" href="/favicon.ico" sizes="any" />
+	<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+	<link rel="manifest" href="/icons/site.webmanifest" />
+	<meta name="theme-color" content="#0a1206" />
 	<!-- RSS 자동 발견 -->
 	<link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml" />
 </svelte:head>
