@@ -3,7 +3,7 @@
 //
 // 마크다운 → 결과
 // - ## / ### 제목        → id를 붙이고 목차(metadata.toc)를 만든다
-// - 표                    → <div class="tw">(가로 스크롤)로 감싸고 모바일 안내(.hint)를 붙인다
+// - 표 (목록 안 포함)     → <div class="tw">(가로 스크롤)로 감싸고 모바일 안내(.hint)를 붙인다
 // - 인용문                → <figure class="qt">. 마지막 문단이 "— 이름"이면 출처(figcaption)가 된다
 // - 이미지만 있는 문단    → 1장: 단독 이미지 / 여러 장 + 모두 캡션: 그리드(.imgs) / 캡션 없는 장이 섞임: 갤러리(.gal)
 //                           ![대체 텍스트](주소 "캡션") — 캡션은 title 자리에 쓴다
@@ -141,6 +141,19 @@ function footnoteRefs(n: Node) {
 	n.children.forEach(footnoteRefs);
 }
 
+// ── 표: 깊이와 상관없이(목록 항목 안 등) 모두 가로 스크롤 상자로 감싸고 모바일 안내를 붙인다 ──
+function wrapTables(n: { children: Node[] }) {
+	n.children = n.children.flatMap((c) => {
+		if (isEl(c, 'table'))
+			return [
+				el('div', { className: ['tw'], tabIndex: 0, role: 'region', ariaLabel: '표 (가로 스크롤)' }, [c]),
+				el('p', { className: ['hint'] }, [text('◀ 좌우로 밀어서 보기 ▶')])
+			];
+		if (isEl(c)) wrapTables(c);
+		return [c];
+	});
+}
+
 // ── 체크 리스트 ──
 function taskLists(n: Node) {
 	if (!isEl(n)) return;
@@ -181,13 +194,6 @@ export function rehypePost() {
 				node.properties.id = id;
 				toc.push({ id, text: t, level: node.tagName === 'h2' ? 2 : 3 });
 				out.push(node);
-			} else if (isEl(node, 'table')) {
-				out.push(
-					el('div', { className: ['tw'], tabIndex: 0, role: 'region', ariaLabel: '표 (가로 스크롤)' }, [
-						node
-					]),
-					el('p', { className: ['hint'] }, [text('◀ 좌우로 밀어서 보기 ▶')])
-				);
 			} else if (isEl(node, 'blockquote')) {
 				const ps = node.children.filter((c) => isEl(c));
 				const last = ps[ps.length - 1];
@@ -234,9 +240,10 @@ export function rehypePost() {
 			lastWasImages = wasImages;
 		}
 
-		out.forEach(taskLists);
-		out.forEach(footnoteRefs);
 		tree.children = out;
+		wrapTables(tree);
+		tree.children.forEach(taskLists);
+		tree.children.forEach(footnoteRefs);
 		if (file.data.fm) file.data.fm.toc = toc;
 	};
 }
