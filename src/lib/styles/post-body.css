@@ -9,7 +9,7 @@
 	overflow-wrap: anywhere;
 }
 .md p {
-	margin: 0 0 20px;
+	margin: 0 0 10px;
 }
 .md a:not([class]) {
 	border-bottom: 2px dashed var(--color-lcd);
