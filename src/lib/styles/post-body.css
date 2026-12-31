@@ -3,7 +3,7 @@
    마크업은 src/lib/markdown/rehype-post.ts, highlight.ts가 만든다. */
 
 .md {
-	font-size: 16px;
+	font-size: 15px; /* 갈무리15 기준 크기 */
 	line-height: 2;
 	word-break: keep-all;
 	overflow-wrap: anywhere;
@@ -73,10 +73,10 @@
 	font-size: 22px;
 }
 .md h5 {
-	font-size: 16px;
+	font-size: 15px;
 }
 .md h6 {
-	font-size: 16px;
+	font-size: 15px;
 }
 /* 본문의 ## 은 섹션 제목(목업 .sec), ### 은 소제목(목업 .sub3) */
 .md > h2 {
@@ -171,7 +171,7 @@
 	width: 100%;
 	min-width: 640px;
 	border-collapse: collapse;
-	font-size: 16px;
+	font-size: 15px;
 	line-height: 1.5;
 }
 .md .tw th {
@@ -179,7 +179,7 @@
 	color: var(--color-bg);
 	font-family: var(--font-body);
 	font-weight: 700;
-	font-size: 16px;
+	font-size: 15px;
 	text-align: left;
 	padding: 8px 16px;
 	white-space: nowrap;
@@ -209,7 +209,7 @@
 	display: none;
 	margin: -10px 0 20px;
 	font-family: var(--font-body);
-	font-size: 16px;
+	font-size: 15px;
 	color: var(--color-lcd-mid);
 }
 
@@ -227,7 +227,7 @@
 .md .qt blockquote p {
 	margin: 0;
 	font-family: var(--font-body);
-	font-size: 16px;
+	font-size: 15px;
 	line-height: 2;
 	color: var(--color-lcd-bright);
 }
@@ -238,7 +238,7 @@
 	margin-top: 12px;
 	text-align: right;
 	font-family: var(--font-body);
-	font-size: 16px;
+	font-size: 15px;
 	color: var(--color-lcd-mid);
 }
 .md .qt figcaption::before {
@@ -396,7 +396,7 @@
 .md .cap {
 	margin-top: 8px;
 	font-family: var(--font-body);
-	font-size: 16px;
+	font-size: 15px;
 	line-height: 1.5;
 	color: var(--color-lcd-mid);
 }
@@ -453,7 +453,7 @@
 .md .credit {
 	margin: 10px 0 20px;
 	font-family: var(--font-body);
-	font-size: 16px;
+	font-size: 15px;
 	color: var(--color-lcd-mid);
 }
 .md .credit a {
@@ -560,14 +560,10 @@
 	text-align: center;
 	color: var(--color-lcd);
 }
-/* 굵은 글씨: 둥근모는 굵기가 하나뿐이라 굵게 대신 강조색으로 구분한다 */
+/* 굵은 글씨: 갈무리 Bold + 강조색 */
 .md :is(strong, b) {
+	font-weight: 700;
 	color: var(--color-lcd-bright);
-}
-/* 이미 강조색인 인용문 안에서는 밑줄로 */
-.md .qt :is(strong, b) {
-	text-decoration: underline 2px;
-	text-underline-offset: 4px;
 }
 /* 반전된 표 머리 안에서는 머리 색을 따른다 */
 .md th :is(strong, b) {
@@ -593,7 +589,7 @@
 	margin: 0;
 	padding: 14px 0 0;
 	border-top: 1px dashed var(--color-lcd-line);
-	font-size: 16px;
+	font-size: 15px;
 	line-height: 2;
 }
 .md .fnl li {

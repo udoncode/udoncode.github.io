@@ -302,10 +302,11 @@
 
 	/* 영문 폰트 줄 안에 섞인 한글 글자 (브레드크럼) */
 	.crumb .font-body {
-		font-size: 16px;
+		font-size: 15px;
 	}
-	/* 태그 칩 안의 한글 이름: 16px은 너무 작아 예외로 20px (글 목록과 같게) */
+	/* 태그 칩 안의 한글 이름: 15px은 너무 작아 갈무리10의 2배(20px) (글 목록과 같게) */
 	.tg .font-body {
+		font-family: var(--font-body-10);
 		font-size: 20px;
 	}
 
@@ -356,7 +357,8 @@
 		display: block;
 		margin-top: 6px;
 		font-family: var(--font-body);
-		font-size: 16px;
+		font-size: 15px;
+		font-weight: 700;
 		letter-spacing: 1px;
 		color: var(--color-lcd-mid);
 	}
@@ -424,10 +426,10 @@
 		font-size: 30px;
 		line-height: 1.2;
 	}
-	/* 값(DATE, READ, CATEGORY)은 둥근모 (16px의 2배) */
+	/* 값(DATE, READ, CATEGORY)은 갈무리12의 2배 */
 	.mv.tx {
-		font-family: var(--font-body);
-		font-size: 32px;
+		font-family: var(--font-body-12);
+		font-size: 24px;
 	}
 	.chips {
 		display: flex;
@@ -523,15 +525,23 @@
 		opacity: 0.65;
 		width: 2ch;
 	}
+	/* 목차 제목 글자: 큰 제목(h2)은 갈무리15 Bold, 들여쓴 소제목(h3)은 갈무리12 Regular */
 	.ti2 .font-body {
-		font-size: 16px;
+		font-family: var(--font-body);
+		font-size: 15px;
+		font-weight: 700;
+	}
+	.ti2.l2 .font-body {
+		font-family: var(--font-body-12);
+		font-size: 12px;
+		font-weight: 400;
 	}
 	.ti2.on .tn {
 		opacity: 1;
 	}
 	.ti2.l2 {
 		padding-left: 30px;
-		font-size: 16px;
+		font-size: 15px;
 		min-height: 30px;
 	}
 	.ti2.l2 .tn {
@@ -635,7 +645,7 @@
 		color: var(--color-lcd-mid);
 	}
 	.pn .ptt {
-		font-size: 16px;
+		font-size: 15px;
 		line-height: 1.5;
 		word-break: keep-all;
 		overflow: hidden;
@@ -738,7 +748,7 @@
 		flex: 1;
 		min-width: 0;
 		margin: 0;
-		font-size: 16px;
+		font-size: 15px;
 		line-height: 1.5;
 		color: var(--color-lcd-mid);
 	}

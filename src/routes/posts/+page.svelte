@@ -319,8 +319,9 @@
 	.nm {
 		flex: 1;
 		min-width: 0;
-		/* 둥근모 16px의 2배 (원래 카테고리 30px, 하위 26px) */
-		font-size: 32px;
+		/* 갈무리10의 2배 (원래 카테고리 30px, 하위 26px) */
+		font-family: var(--font-body-10);
+		font-size: 20px;
 	}
 	.ct {
 		font-size: 22px;
@@ -366,8 +367,8 @@
 		color: inherit;
 		text-align: left;
 		cursor: pointer;
-		font-family: var(--font-body);
-		font-size: 32px; /* 둥근모 16px의 2배 */
+		font-family: var(--font-body-12);
+		font-size: 24px; /* 갈무리12의 2배 */
 		line-height: 1.3;
 		transition: background 0.1s steps(2);
 	}
@@ -448,7 +449,7 @@
 		margin: 0;
 		padding: 18px 14px;
 		border-bottom: 1px dashed var(--color-lcd-line);
-		font-size: 16px;
+		font-size: 15px;
 		color: var(--color-lcd-mid);
 	}
 
@@ -520,8 +521,9 @@
 		background: var(--color-lcd);
 		color: var(--color-bg);
 	}
-	/* 영문 폰트 칩 안의 한글 태그 이름: 16px은 칩 안에서 너무 작아 예외로 20px */
+	/* 영문 폰트 칩 안의 한글 태그 이름: 15px은 칩 안에서 너무 작아 갈무리10의 2배(20px) */
 	.tg .font-body {
+		font-family: var(--font-body-10);
 		font-size: 20px;
 	}
 	.tg .hs {
@@ -626,9 +628,10 @@
 			font-size: 22px;
 			border-style: dashed;
 		}
-		/* 칩 안의 카테고리 이름은 16px */
+		/* 칩 안의 카테고리 이름은 15px */
 		.catlist .nm {
-			font-size: 16px;
+			font-family: var(--font-body);
+			font-size: 15px;
 		}
 		.sub.on {
 			background: rgb(141 195 0 / 0.3);
@@ -647,7 +650,8 @@
 		}
 		.row {
 			flex: none;
-			font-size: 16px;
+			font-family: var(--font-body);
+			font-size: 15px;
 			min-height: 58px;
 		}
 		.pgb.ar {

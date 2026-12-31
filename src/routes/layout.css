@@ -7,8 +7,54 @@
 @import '@fontsource/ibm-plex-mono/400.css';
 
 /* ── 폰트: static/fonts (직접 포함) ── */
-/* 둥근모(본문): 16px 배수 크기에서 픽셀이 또렷하므로 한글 글자 크기는 16px(큰 값은 32px)로 맞춘다.
-   굵기 파일은 두지 않는다 (body에서 가짜 굵게를 끄고, 굵은 글씨는 색 등으로 구분) */
+/* 갈무리(본문): 숫자가 픽셀 격자 크기다. 그 배수에서 또렷하므로 글자 크기에 맞는 파일을 고른다.
+   - Galmuri15: 15px·30px (본문 기본, --font-body)
+   - Galmuri12: 12px·24px (--font-body-12)
+   - Galmuri10: 10px·20px (--font-body-10, 태그 칩 안의 한글 이름 등)
+   굵기는 400/700 두 가지. */
+@font-face {
+	font-family: 'Galmuri15';
+	src: url('/fonts/MGalmuri15.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Galmuri15';
+	src: url('/fonts/MGalmuri15-Bold.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Galmuri12';
+	src: url('/fonts/MGalmuri12.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Galmuri12';
+	src: url('/fonts/MGalmuri12-Bold.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Galmuri10';
+	src: url('/fonts/MGalmuri10.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Galmuri10';
+	src: url('/fonts/MGalmuri10-Bold.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+/* 둥근모: 갈무리에 없는 글자(일본어 등)의 대체 글꼴, 코드 글꼴의 한글 대체 글꼴 */
 @font-face {
 	font-family: 'DungGeunMo';
 	src: url('/fonts/DungGeunMo.woff2') format('woff2');
@@ -53,10 +99,12 @@
 	--color-alert: #c9302a; /* 포인트 빨강 */
 
 	/* 폰트 */
-	--font-body: 'DungGeunMo', sans-serif;
-	--font-vt: 'VT323', 'IBM Plex Mono', 'DungGeunMo', monospace;
-	--font-px: 'Press Start 2P', 'Mulmaru', 'DungGeunMo', monospace;
-	--font-mulmaru: 'Mulmaru', 'DungGeunMo', sans-serif;
+	--font-body: 'Galmuri15', 'DungGeunMo', sans-serif; /* 15px·30px */
+	--font-body-12: 'Galmuri12', 'DungGeunMo', sans-serif; /* 12px·24px */
+	--font-body-10: 'Galmuri10', 'DungGeunMo', sans-serif; /* 10px·20px */
+	--font-vt: 'VT323', 'IBM Plex Mono', 'Galmuri15', monospace;
+	--font-px: 'Press Start 2P', 'Mulmaru', 'Galmuri15', monospace;
+	--font-mulmaru: 'Mulmaru', 'Galmuri15', sans-serif;
 	--font-code: 'NeoDunggeunmoCode', 'DungGeunMo', monospace;
 	/* 간격 */
 	--spacing-gutter: clamp(20px, 3.5vw, 56px); /* 페이지 좌우 여백: px-gutter */
@@ -89,7 +137,7 @@
 	body {
 		color: var(--color-lcd);
 		font-family: var(--font-body);
-		/* 둥근모는 굵기가 하나뿐: 브라우저가 가짜로 굵게 그리지 않게 한다 */
+		/* 굵기 파일이 없는 글꼴(물마루·둥근모 등)을 브라우저가 가짜로 굵게 그리지 않게 한다 */
 		font-synthesis-weight: none;
 	}
 	a {

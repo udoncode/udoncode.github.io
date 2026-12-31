@@ -150,9 +150,11 @@
 			line-height: 1.35;
 			word-break: keep-all;
 		}
+		/* 장면 부연 설명: 화면 폭과 상관없이 갈무리10의 2배(20px) */
 		.pp {
 			margin: 0;
-			font-size: 16px; /* 둥근모 기준 크기 */
+			font-family: var(--font-body-10);
+			font-size: 20px;
 			line-height: 1.85;
 			max-width: 34em;
 			word-break: keep-all;
@@ -399,9 +401,10 @@
 			gap: 18px;
 			padding: 0 var(--pd);
 		}
+		/* 장면 0 안내 문구(한글): 갈무리12의 2배(24px), 모바일은 갈무리10의 2배(20px) */
 		.s0 .h {
-			font-family: var(--font-vt);
-			font-size: clamp(20px,2vw,28px);
+			font-family: var(--font-body-12);
+			font-size: 24px;
 			line-height: 1.3;
 			letter-spacing: 1px;
 		}
@@ -584,8 +587,12 @@
 			.h {
 				font-size: clamp(24px,6.4vw,34px);
 			}
+			.s0 .h {
+				font-family: var(--font-body-10);
+				font-size: 20px;
+			}
 			.pp {
-				font-size: 16px;
+				font-size: 20px;
 				line-height: 1.7;
 			}
 			.ew {
@@ -626,28 +633,6 @@
 		}
 	}
 
-	/* 05 장면: 스위치가 화면 가운데에 있어 32px 글은 스위치 옆에만 둘 수 있다.
-	   그래서 폭 1800px·높이 1000px 이상에서만 32px로 키우고, 그보다 작으면 16px로 두어 글이 스위치 아래에 오게 한다. */
-	@media(min-width:1600px) {
-		.pg :global {
-			.s5 .pp {
-				font-size: 16px;
-			}
-		}
-	}
-	/* 32px일 때는 글 상자가 스위치(.pill) 왼쪽 끝 96px 앞에서 끝나게 한다.
-	   스위치 왼쪽 끝 = 장면 가운데(50%) - 그림 폭(min(720px,64vw)) × 0.341 (SVG viewBox 340 중 스위치가 x 54부터) */
-	@media(min-width:1800px) and (min-height:1000px) {
-		.pg :global {
-			.s5 .pp {
-				font-size: 32px;
-			}
-			.s5 .txt {
-				width: min(48%,560px,calc(50% - min(720px,64vw) * .341 - var(--pd) - 96px));
-			}
-		}
-	}
-
 	/* 모바일: 01~06 장면의 글이 화면 바닥에 붙지 않게 아래 여백을 더 둔다 */
 	@media(max-width:900px) {
 		.pg :global {
@@ -661,16 +646,6 @@
 		.pg :global {
 			.sl {
 				transform: translateX(calc(var(--o) * -7%));
-			}
-		}
-	}
-
-	/* 넓은 화면에서는 본문을 둥근모 16px의 2배로.
-	   장면 제목(.h, 2.7vw)이 43px 이상이 되는 폭부터라서 본문이 제목보다 커지지 않는다 */
-	@media(min-width:1600px) {
-		.pg :global {
-			.pp {
-				font-size: 32px;
 			}
 		}
 	}

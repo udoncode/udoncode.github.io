@@ -16,12 +16,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 색상: #8dc300, #d6ff5c, #4f7000, #c9302a, #0a1206
   - 배경 `#0a1206`, 기본 초록 `#8dc300`, 강조 `#d6ff5c`, 어두운 초록 `#4f7000`, 포인트 빨강 `#c9302a`. 배경에는 도트 그리드 패턴이 깔린다.
   - 목업에는 중간 톤 초록 `#6f9a00`, `#4a6a00`도 일부 쓰인다.
-- 폰트: DungGeunMo(본문), NeoDunggeunmo Code(코드), Mulmaru, Mulmaru Mono, VT323, Press Start 2P, IBM Plex Mono(400). CDN은 쓰지 않는다.
-  - DungGeunMo·neodgm_code·Mulmaru·MulmaruMono는 `static/fonts/`의 woff2를 `layout.css`의 `@font-face`로 연결한다. DungGeunMo는 일본어 등을 위해 전체 글자가 든 파일을 그대로 둔다.
+- 폰트: 갈무리(MGalmuri, 본문), NeoDunggeunmo Code(코드), Mulmaru, Mulmaru Mono, VT323, Press Start 2P, IBM Plex Mono(400), DungGeunMo(대체 글꼴). CDN은 쓰지 않는다.
+  - 갈무리(`MGalmuri10/12/15`, 각 Regular·Bold)·DungGeunMo·neodgm_code·Mulmaru·MulmaruMono는 `static/fonts/`의 woff2를 `layout.css`의 `@font-face`로 연결한다. 갈무리 글꼴 이름은 `Galmuri15`/`Galmuri12`/`Galmuri10`(굵기 400·700). DungGeunMo는 갈무리에 없는 글자(일본어 등)와 코드 글꼴의 한글을 위한 대체 글꼴로 남겨 둔다.
   - VT323·Press Start 2P·IBM Plex Mono는 `@fontsource/*` 패키지에서 쓰는 굵기 파일만 `@import`한다.
-  - 한글이 들어갈 수 있는 글자(카테고리·태그 이름, 안내 문구, 본문 등)는 영문까지 DungGeunMo(`font-body`)로 쓴다. VT323·Press Start 2P 같은 영문 폰트는 영문·숫자만 쓰는 라벨에만 쓴다. 예외: 글 상세의 글 제목과 본문 h1~h4, About 장면 제목은 Mulmaru(`font-mulmaru`, 굵기 400). 코드 블록·인라인 코드는 `--font-code`(NeoDunggeunmo Code), 물마루 제목(h1~h4) 안의 인라인 코드는 Mulmaru Mono.
-  - 둥근모는 16px 배수에서 또렷하다. 한글 글자 크기는 16px, 크게 보일 곳은 32px로 맞춘다. 예외: 태그 칩 안의 한글 이름은 20px.
-  - 둥근모는 굵기 파일이 없다. `body`에서 `font-synthesis-weight: none`으로 가짜 굵게를 끄고, 글 본문의 굵은 글씨는 강조색(`lcd-bright`)으로 구분한다.
+  - 한글이 들어갈 수 있는 글자(카테고리·태그 이름, 안내 문구, 본문 등)는 영문까지 갈무리(`font-body` 계열)로 쓴다. VT323·Press Start 2P 같은 영문 폰트는 영문·숫자만 쓰는 라벨에만 쓴다. 예외: 글 상세의 글 제목과 본문 h1~h4, About 장면 제목은 Mulmaru(`font-mulmaru`, 굵기 400). 코드 블록·인라인 코드는 `--font-code`(NeoDunggeunmo Code), 물마루 제목(h1~h4) 안의 인라인 코드는 Mulmaru Mono.
+  - 갈무리는 이름의 숫자가 픽셀 격자 크기라서 그 배수에서 또렷하다. 글자 크기에 맞는 파일을 고른다: `font-body`(Galmuri15)는 15px·30px, `font-body-12`(Galmuri12)는 12px·24px, `font-body-10`(Galmuri10)는 10px·20px. 본문 기본은 15px, 크게 보일 곳은 30px. 현재 쓰는 곳: 태그 칩 안의 한글 이름·Posts 카테고리 이름은 `font-body-10` 20px, Posts 목록의 글 제목·글 상세 메타데이터 값은 `font-body-12` 24px, 글 상세 목차(TOC)의 h2 항목은 `font-body` 15px Bold, 들여쓴 h3 항목은 `font-body-12` 12px Regular, 글 부제목은 `font-body` 15px Bold, About 장면 부연 설명은 화면 폭과 상관없이 `font-body-10` 20px, About 장면 0 안내 문구는 `font-body-12` 24px(모바일 `font-body-10` 20px).
+  - `body`의 `font-synthesis-weight: none`으로 굵기 파일이 없는 글꼴의 가짜 굵게를 끈다. 갈무리는 Bold 파일이 있으므로 글 본문의 굵은 글씨는 실제 굵게(700) + 강조색(`lcd-bright`)으로 쓴다.
   - 모든 폰트는 `font-display: swap`.
 - 디자인에 없는 것은 마음대로 만들지 말고 먼저 물어본다.
 
