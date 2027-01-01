@@ -4,6 +4,7 @@
 	const tabs = [
 		{ href: '/', label: 'HOME' },
 		{ href: '/posts', label: 'POSTS' },
+		{ href: '/projects', label: 'PROJECTS' },
 		{ href: '/about', label: 'ABOUT' }
 	];
 
@@ -259,6 +260,16 @@
 			font-size: 22px;
 		}
 	}
+	/* 아래 구간들은 탭 4개 + 편지 아이콘이 한 줄에 들어가도록 잰 값 */
+	@media (max-width: 600px) {
+		.tabs {
+			font-size: 27px;
+			gap: 6px;
+		}
+		a {
+			padding: 0 8px;
+		}
+	}
 	@media (max-width: 520px) {
 		.sg,
 		.bt {
@@ -266,16 +277,21 @@
 		}
 		.tabs {
 			font-size: 25px;
-			gap: 6px;
-		}
-		a {
-			padding: 0 8px;
 		}
 		.msg {
 			font-size: 18px;
 		}
 	}
-	@media (max-width: 360px) {
+	@media (max-width: 400px) {
+		.tabs {
+			font-size: 24px;
+			gap: 4px;
+		}
+		a {
+			padding: 0 7px;
+		}
+	}
+	@media (max-width: 370px) {
 		.tabs {
 			font-size: 23px;
 		}
@@ -283,7 +299,7 @@
 			font-size: 16px;
 		}
 	}
-	@media (max-width: 340px) {
+	@media (max-width: 356px) {
 		.tabs {
 			font-size: 21px;
 		}
@@ -292,6 +308,15 @@
 		}
 		.msg {
 			font-size: 15px;
+		}
+	}
+	@media (max-width: 335px) {
+		.tabs {
+			font-size: 20px;
+			gap: 3px;
+		}
+		a {
+			padding: 0 5px;
 		}
 	}
 </style>

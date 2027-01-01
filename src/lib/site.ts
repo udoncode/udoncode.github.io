@@ -12,7 +12,7 @@ export const SITE_LOCALE = 'ko_KR';
 
 // 디자인 목업의 [YOUR NAME] 자리. 실제 이름으로 바꿔 쓴다.
 export const SITE_OWNER = 'udoncode';
-export const COPYRIGHT_YEAR = 2026;
+export const COPYRIGHT_YEAR = 2027;
 
 /** '/og.png' 같은 사이트 내부 경로를 절대 URL로. 이미 http(s)면 그대로. */
 export const absoluteUrl = (path: string) =>

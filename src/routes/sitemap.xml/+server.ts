@@ -10,6 +10,7 @@ export const GET: RequestHandler = () => {
 	const pages = [
 		{ loc: `${SITE_URL}/`, lastmod: posts[0]?.isoDate },
 		{ loc: `${SITE_URL}/posts`, lastmod: posts[0]?.isoDate },
+		{ loc: `${SITE_URL}/projects` },
 		{ loc: `${SITE_URL}/about` },
 		// posts는 이미 날짜 내림차순
 		...posts.map((p) => ({ loc: `${SITE_URL}/posts/${p.slug}`, lastmod: p.isoDate }))

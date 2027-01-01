@@ -23,7 +23,10 @@
 	<link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml" />
 </svelte:head>
 
-<div class="lcd flex min-h-dvh flex-col overflow-x-clip px-gutter pb-px">
+<div
+	class="lcd flex min-h-dvh flex-col overflow-x-clip px-gutter pb-px"
+	class:fit={page.data.fitScreen}
+>
 	<!-- .hdr: About 페이지는 이 요소를 sticky로 쓰고 높이를 장면 위치 계산(--hh)에 쓴다 -->
 	<div class="hdr" class:sticky={page.data.headerSticky}><TabHeader /></div>
 	<main class="flex flex-1 flex-col">
@@ -35,6 +38,15 @@
 </div>
 
 <style>
+	/* Projects: 헤더부터 푸터까지 한 화면. 남는 높이는 main이 차지한다 */
+	.fit {
+		height: 100dvh;
+		min-height: 640px;
+		overflow: hidden;
+	}
+	.fit > main {
+		min-height: 0;
+	}
 	/* About 목업의 .hdr: 스크롤해도 탭 헤더가 위에 붙어 있다 */
 	.hdr.sticky {
 		position: sticky;

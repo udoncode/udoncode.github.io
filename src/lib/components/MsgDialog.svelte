@@ -2,7 +2,7 @@
 	import { afterNavigate } from '$app/navigation';
 
 	// 헤더 편지 아이콘·홈의 WINDOW(<label for="msg-toggle">)가 이 숨은 체크박스를 켜서 대화상자를 연다.
-	// 루트 레이아웃이 page.data.msg가 있는 페이지(Home, Posts, About)에만 넣는다.
+	// 루트 레이아웃이 page.data.msg가 있는 페이지(Home, Posts, Projects, About)에만 넣는다.
 	let toggle: HTMLInputElement;
 
 	// 열어 둔 채 다른 페이지로 옮기면 닫는다 (레이아웃에 있어서 페이지를 옮겨도 그대로 남기 때문)
